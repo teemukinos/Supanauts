@@ -94,7 +94,7 @@ export default async function Home() {
           <div className="reward-intro">
             <h2>Credits. Swag. A little extra.</h2>
             <p>
-              From time to time, we share Supabase credits, T-shirts and swag with eligible community members.
+              Organizers hand out Supabase credits and swag. Eligible hackathon winners can claim their awards in their account.
             </p>
           </div>
           <RewardAvailability initial={data} compact />

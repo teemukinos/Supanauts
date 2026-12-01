@@ -22,3 +22,7 @@ Other packages retain the licenses distributed with them. The lockfile records d
 ## Event media and operational data
 
 Event photographs, video, guest lists, membership records, live codes and operational evidence are excluded from this repository and from its license. A developer may configure a separately permissioned media source. Clean clones use the original Supanauts illustration fallback. Never assume access to an event photograph implies permission to redistribute it.
+
+## Project homepage screenshots
+
+The three WebP files in `site/public/project-previews/` show Skene, A dope CLI and Jeeve, projects the owner requested for the showcase. Source URLs and capture times are recorded in `site/lib/owner-project-previews.json`. Website content, logos and other marks visible in these screenshots retain their original rights; the Apache-2.0 code license does not relicense that content. These screenshots are distinct from the private event-media bundle.

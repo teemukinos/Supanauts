@@ -27,8 +27,8 @@ const pages: Record<string, { title: string; paragraphs: string[] }> = {
     title: 'Reward terms',
     paragraphs: [
       'Supabase credits, T-shirt vouchers and contributor swag are separate offers. Membership alone does not guarantee eligibility or availability. The offer in your account states the applicable instructions and deadline.',
-      'Supabase credits are allocated once per eligible email identity across events and batches. Existing allocations remain assigned. Repeated requests return your existing code.',
-      'Swag may be reserved for speakers and contributors. Codes are private and must not be posted publicly. Assignment does not confirm redemption at the provider’s store.',
+      'Organizers hand out general credits and swag. Joining, signing in or registering for an event does not allocate a code. Recorded hackathon winners with a T-shirt entitlement can claim their individual T-shirt; team award codes are shared only with the assigned team.',
+      'Existing allocations remain assigned and available in your account. Swag may be reserved for speakers and contributors. Codes are private and must not be posted publicly. Assignment does not confirm redemption at the provider’s store.',
       'An inventory outage does not mean sold out. We never recycle an assigned code because redemption is unknown. Contact the organizer for corrections.',
     ],
   },

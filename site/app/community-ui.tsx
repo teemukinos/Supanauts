@@ -377,79 +377,19 @@ export function RewardAvailability({
   initial: PublicCommunity;
   compact?: boolean;
 }) {
-  const [data, setData] = useState(initial);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      if (document.visibilityState === 'visible')
-        fetch('/api/community/public', { cache: 'no-store' })
-          .then((r) => {
-            if (!r.ok) throw Error('Availability unavailable');
-            return r.json();
-          })
-          .then((d) => {
-            if (!Array.isArray(d.rewards)) throw Error('Availability unavailable');
-            setData(d);
-          })
-          .catch(() => setData((d) => ({ ...d, unavailable: true })));
-    }, 30000);
-    return () => clearInterval(timer);
-  }, []);
-  if (data.unavailable)
-    return (
-      <p role="status">
-        {compact
-          ? 'Availability unavailable'
-          : 'Availability unavailable. No live stock count can be confirmed.'}
-      </p>
-    );
-  if (compact) {
-    const credits = data.rewards.find((r) => r.family === 'supabase-credits');
-    return (
-      <div className="reward-status credit-availability" aria-live="polite">
-        <span>
-          {credits?.state === 'Available'
-            ? 'Now available'
-            : credits?.state === 'Sold out'
-              ? 'Sold out'
-              : credits?.state === 'Not open'
-                ? 'Not open'
-                : credits?.state === 'Expired'
-                  ? 'Offer ended'
-                  : 'Availability unavailable'}
-        </span>
-        {credits &&
-          (credits.state === 'Available' || credits.state === 'Sold out') &&
-          credits.available !== null && (
-            <strong>
-              {credits.available} credit {credits.available === 1 ? 'code' : 'codes'}
-            </strong>
-          )}
-      </div>
-    );
-  }
+  if (compact) return <p className="reward-status">Distributed by organizers</p>;
   return (
     <>
+      <p>Organizers hand out general credits and swag. Eligible hackathon winners can claim their awards in their account.</p>
       <div className="card-grid">
-        {data.rewards.map((r) => (
-          <article className="channel-card" key={r.family}>
-            <h3>{r.title}</h3>
-            <p>{r.details.eligibility || 'Eligibility is shown in your account.'}</p>
-            <strong>
-              {r.state}
-              {r.state === 'Available' && r.available !== null ? ` · ${r.available} remaining` : ''}
-            </strong>
+        {initial.rewards.map((reward) => (
+          <article className="channel-card" key={reward.family}>
+            <h3>{reward.title}</h3>
+            <strong>{reward.family === 'dark-mode-tee' ? 'Winner awards' : 'Organizer distribution'}</strong>
           </article>
         ))}
       </div>
-      {!data.rewards.length && (
-        <p>New offers are not open. Existing assignments remain available in your account.</p>
-      )}
-      {data.updated_at && (
-        <p className="fineprint">
-          Availability checked {new Date(data.updated_at).toISOString().slice(0, 16).replace('T', ' ')} UTC. A
-          claim confirms allocation.
-        </p>
-      )}
+      <p>Codes already assigned to you remain available in your account.</p>
     </>
   );
 }
