@@ -16,6 +16,7 @@ type Reward = {
   allocation_open: boolean;
   eligible?: boolean;
   state?: string;
+  team_claims?: { email: string; claimed: boolean }[];
   details?: {
     eligibility?: string;
     value?: string;
@@ -25,6 +26,10 @@ type Reward = {
   };
 };
 type Account = { email: string; rewards: Reward[]; is_admin?: boolean };
+function TeeClaims({ reward }: { reward: Reward }) {
+  if (reward.family !== 'dark-mode-tee' || !reward.team_claims) return null;
+  return <div><h4>T-shirt claims</h4>{reward.team_claims.map(person => <p key={person.email}>{person.email}: {person.claimed ? 'Claimed in Supanauts' : 'Not claimed'}</p>)}<p>Store redemption is not tracked here.</p></div>;
+}
 export default function Member() {
   const [email, setEmail] = useState(''),
     [token, setToken] = useState(''),
@@ -215,6 +220,7 @@ export default function Member() {
                             <span className="badge green">Assigned</span>
                           </div>
                           <CopyCode code={reward.code!} />
+                          <TeeClaims reward={reward} />
                           {reward.details?.instructions ? (
                             <p>{reward.details.instructions}</p>
                           ) : (
@@ -266,7 +272,8 @@ export default function Member() {
                         const available =
                           reward.eligible !== false &&
                           reward.allocation_open &&
-                          !['Sold out', 'Expired', 'Not open', 'Blocked'].includes(reward.state ?? '');
+                          !['Sold out', 'Expired', 'Blocked'].includes(reward.state ?? '') &&
+                          (reward.state !== 'Not open' || reward.family === 'dark-mode-tee');
                         return (
                           <article className="panel panel-body space-top" key={reward.family}>
                             <div className="between">
@@ -280,6 +287,7 @@ export default function Member() {
                               </span>
                             </div>
                             <p>{reward.details?.eligibility || 'Available to eligible community members.'}</p>
+                            <TeeClaims reward={reward} />
                             {available ? (
                               <button
                                 className="primary"
