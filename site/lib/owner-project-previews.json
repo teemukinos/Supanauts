@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "skene",
+    "title": "Skene",
+    "description": "Describe a growth experiment or start from a PLG play. Skene lists the events it needs, sends the missing ones to your developers and tells you if you hit your target.",
+    "demo_url": "https://www.skene.ai/",
+    "homepage_image": "/project-previews/skene.webp",
+    "captured_at": "2026-12-01T07:46:03.505Z",
+    "source_url": "https://www.skene.ai/"
+  },
+  {
+    "slug": "a-dope-cli",
+    "title": "A dope CLI",
+    "description": "A dope CLI is an open-source design studio your coding agent runs on your Mac. Claude Code or Codex make ads, motion, video, layouts and slides as editable project files.",
+    "demo_url": "https://www.adopecli.com/",
+    "homepage_image": "/project-previews/a-dope-cli.webp",
+    "captured_at": "2026-12-01T07:46:04.737Z",
+    "source_url": "https://www.adopecli.com/"
+  },
+  {
+    "slug": "jeeve",
+    "title": "Jeeve",
+    "description": "Jeeve starts with your repo to map your stack and investigate forgotten infrastructure and broken connections. Review potential waste with evidence, through CLI or MCP Apps.",
+    "demo_url": "https://jeeve.io/",
+    "homepage_image": "/project-previews/jeeve.webp",
+    "captured_at": "2026-12-01T07:46:06.342Z",
+    "source_url": "https://www.jeeve.io/"
+  }
+]

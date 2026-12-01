@@ -11,7 +11,10 @@ import {
   sameOrigin,
 } from '../../../../lib/community';
 import { publicCommunity, siteOrigin } from '../../../../lib/participation';
-import { contentPayload, projectPayload, text, url, uuid } from '../../../../lib/validation';
+import { contentPayload, text, url, uuid } from '../../../../lib/validation';
+import { submitProject } from '../../../../lib/submit-project';
+export const runtime = 'nodejs';
+export const maxDuration = 60;
 export async function GET(req: Request, { params }: { params: Promise<{ operation: string }> }) {
   const { operation } = await params;
   try {
@@ -90,12 +93,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ operati
     let rpc = '',
       args: Record<string, unknown> = {};
     if (operation === 'save-project') {
-      rpc = 'community_save_project';
-      args = {
-        p_id: p.id ? uuid(p.id) : null,
-        p_payload: projectPayload(p.payload),
-        p_submit: p.submit === true,
-      };
+      return await submitProject(c, p);
     } else if (operation === 'withdraw') {
       rpc = 'community_withdraw_project';
       args = { p_id: uuid(p.id) };

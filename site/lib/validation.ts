@@ -55,28 +55,12 @@ export function uuid(value: unknown) {
     throw Error('Invalid identifier.');
   return value;
 }
-export function projectPayload(p: Record<string, unknown>) {
-  const title = text(p.title, 120),
-    description = text(p.description);
-  if (title.length < 3 || description.length < 20)
-    throw Error('Add a title and at least 20 characters describing your project.');
-  const media = Array.isArray(p.media) ? p.media.map(uuid) : [];
-  if (media.length > 6) throw Error('Maximum six files.');
-  return {
-    title,
-    description,
-    maker: text(p.maker, 100),
-    maker_link: url(p.maker_link),
-    demo_url: url(p.demo_url),
-    repository_url: url(p.repository_url),
-    event: text(p.event, 150),
-    technologies: text(p.technologies, 300),
-    learned: text(p.learned, 2000),
-    help: text(p.help, 1000),
-    display_permission: p.display_permission === true,
-    promotion_permission: p.promotion_permission === true,
-    media,
-  };
+export function projectPayload(p:Record<string,unknown>){
+ const title=text(p.title,120),description=text(p.description,500),demo_url=url(p.demo_url);
+ if(title.length<3||description.length<20||!demo_url)throw Error('Could not retrieve website details.');
+ const media=Array.isArray(p.media)?p.media.map(uuid):[];
+ const homepage_image=typeof p.homepage_image==='string'&&media.some(id=>p.homepage_image==='/api/media/'+id)?p.homepage_image:'';
+ return {title,description,demo_url,poster_url:'',homepage_image,preview_status:homepage_image?'ready':'unavailable',maker:'',maker_link:'',repository_url:'',event:'',technologies:'',learned:'',help:'',display_permission:true,promotion_permission:false,media};
 }
 export function contentPayload(p: Record<string, unknown>) {
   const title = text(p.title, 120),

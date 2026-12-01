@@ -84,3 +84,7 @@ Migration `202611140003_participation.sql` adds projects and immutable approved 
 ## Private organizer registry
 
 `/admin/members` provides administrator-only member search, event registrations, assigned codes (including legacy reservations), membership access controls and per-reward eligibility. It requires verified email sign-in and an active administrator membership. Apply migrations through `202611200008_email_workspace_access.sql`; see [the registry guide](../docs/MEMBER-REGISTRY.md) for interfaces, permissions, migration and rollback details. Participants continue signing in at `/member` and see only their own records.
+
+## Project homepage previews
+
+Project cards open an accessible floating preview with a homepage screenshot, product name and URL-derived description. Members submit only their URL. See [`capture-worker/README.md`](../capture-worker/README.md) for the separate capture service, local setup, storage permissions and production hosting requirements. Without the worker, submissions remain available with an explicit unavailable preview. Owner project images are captured public homepage assets under `public/project-previews/`; their source URLs and capture times are recorded in `lib/owner-project-previews.json`.

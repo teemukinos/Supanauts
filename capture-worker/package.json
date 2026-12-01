@@ -1,0 +1,7 @@
+{
+  "name": "supanauts-capture-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {"start": "node server.mjs", "capture-owners": "node capture-owners.mjs"},
+  "dependencies": {"ipaddr.js": "2.5.0", "playwright": "1.65.1", "sharp": "^0.35.5"}
+}
