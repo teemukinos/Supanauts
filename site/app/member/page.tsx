@@ -14,6 +14,7 @@ type Reward = {
   code: string | null;
   assigned_at: string | null;
   allocation_open: boolean;
+  claimable?: boolean;
   eligible?: boolean;
   state?: string;
   team_claims?: { email: string; claimed: boolean }[];
@@ -269,24 +270,23 @@ export default function Member() {
                     {member.rewards
                       .filter((r) => !r.code)
                       .map((reward) => {
-                        const available =
-                          reward.eligible !== false &&
-                          reward.allocation_open &&
-                          !['Sold out', 'Expired', 'Blocked'].includes(reward.state ?? '') &&
-                          (reward.state !== 'Not open' || reward.family === 'dark-mode-tee');
+                        const available = reward.family === 'dark-mode-tee' && reward.claimable === true;
+                        const manual = reward.family !== 'dark-mode-tee';
                         return (
                           <article className="panel panel-body space-top" key={reward.family}>
                             <div className="between">
                               <h3>{reward.title}</h3>
                               <span className="badge">
-                                {available
+                                {manual
+                                  ? 'Organizer distribution'
+                                  : available
                                   ? 'Available to claim'
                                   : reward.state === 'Blocked'
                                     ? 'Not eligible'
                                     : reward.state || 'Not available'}
                               </span>
                             </div>
-                            <p>{reward.details?.eligibility || 'Available to eligible community members.'}</p>
+                            <p>{manual ? 'Organizers hand out these codes. Joining or signing in does not allocate a code.' : reward.details?.eligibility || 'Available to eligible hackathon winners.'}</p>
                             <TeeClaims reward={reward} />
                             {available ? (
                               <button
@@ -298,7 +298,9 @@ export default function Member() {
                               </button>
                             ) : (
                               <p className="fineprint">
-                                {reward.state === 'Sold out'
+                                {manual
+                                  ? 'Codes already assigned to you appear above.'
+                                  : reward.state === 'Sold out'
                                   ? 'All codes have been allocated.'
                                   : reward.state === 'Expired'
                                     ? 'This offer has ended.'

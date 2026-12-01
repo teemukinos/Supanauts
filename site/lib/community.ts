@@ -27,7 +27,7 @@ export async function memberClient(){
  const {data,error}=await client.auth.getUser(token);if(error||!data.user?.email_confirmed_at)return null;return client;
 }
 export function claimError(message:string){
- const states:Record<string,[number,string]>={INELIGIBLE:[403,'This reward is not available to your account.'],UNVERIFIED:[401,'Verify your email to continue.'],UNAUTHENTICATED:[401,'Sign in to continue.'],ALREADY_ALLOCATED:[409,'Credits have already been allocated to this email identity. Contact Teemu for help.'],SOLD_OUT:[409,'All codes have been allocated.'],EXPIRED:[409,'This offer has ended.'],UNAVAILABLE:[409,'New claims are not open yet.']};
+ const states:Record<string,[number,string]>={MANUAL_DISTRIBUTION:[403,'Organizers hand out these codes. Existing codes remain in your account.'],INELIGIBLE:[403,'This reward is not available to your account.'],UNVERIFIED:[401,'Verify your email to continue.'],UNAUTHENTICATED:[401,'Sign in to continue.'],ALREADY_ALLOCATED:[409,'Credits have already been allocated to this email identity. Contact Teemu for help.'],SOLD_OUT:[409,'All codes have been allocated.'],EXPIRED:[409,'This offer has ended.'],UNAVAILABLE:[409,'New claims are not open yet.']};
  for(const [code,[status,error]] of Object.entries(states))if(message.includes(code))return json({error,code},status);
  return json({error:'Could not complete the request. Please retry; retries do not allocate extra codes.'},503);
 }

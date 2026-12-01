@@ -55,3 +55,13 @@ Local checks do not establish delivery through production Resend, production Aut
 ## Email-only workspace access
 
 Migration `202611200008_email_workspace_access.sql` removes the authenticator requirement from administrator and assigned-organizer operations. Verified email, active membership, administrator privileges and event assignments remain mandatory. Event organizers cannot access the administrator registry or another organizer’s event. Existing codes and assignments are unchanged. The previous MFA checks above describe historical verification before this policy change.
+
+## Manual distribution and winner claims
+
+Migration `20261201120000_manual_reward_distribution.sql` closes general allocation and rejects new general claims even if an allocation flag is reopened. Organizers continue to distribute general codes through the existing private reconciliation process. Membership approval, login, registrations and eligibility overrides do not allocate codes.
+
+The only self-service allocation is an individual black T-shirt for an active, verified member who has both a T-shirt entitlement and a recorded hackathon award membership. A Block override, a future start, an expired offer or exhausted stock still prevents a new claim. An Allow override alone cannot grant winner status. Existing individual codes, legacy credit reservations and reserved team codes remain readable by their recipients.
+
+`community_my_rewards` adds the boolean `claimable`; the member interface and claim API require an explicit true value for new T-shirt claims. A database without the migration therefore fails closed in the new application. The database allocator independently enforces the policy for direct RPC calls. General public stock counters no longer imply that a member can self-claim.
+
+Apply the migration to the authorized production database before releasing the application. Neither rollback nor eligibility edits may remove existing assignments. Do not roll back this database policy to the previous general allocator.
