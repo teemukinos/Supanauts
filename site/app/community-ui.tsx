@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { ProjectCard } from './project-card';
 import { usePathname } from 'next/navigation';
 import { ThemePicker } from '../components/app/theme';
 import { eventSources } from '../lib/event-sources';
@@ -163,7 +164,8 @@ export function ItemCard({
   item: ContentItem | ProjectItem;
   kind: 'event' | 'project' | 'story';
 }) {
-  const path = `/${kind === 'event' ? 'events' : kind === 'project' ? 'projects' : 'stories'}/${item.slug}`;
+  if (kind === 'project') return <ProjectCard item={item as ProjectItem} />;
+  const path = `/${kind === 'event' ? 'events' : 'stories'}/${item.slug}`;
   return (
     <article className="content-card">
       <a href={path}>
@@ -177,11 +179,7 @@ export function ItemCard({
         )}
         <div className="card-copy">
           <p className="eyebrow">
-            {kind === 'event'
-              ? item.data.city
-              : kind === 'project'
-                ? 'COMMUNITY PROJECT'
-                : 'COMMUNITY UPDATE'}
+            {kind === 'event' ? item.data.city : 'COMMUNITY UPDATE'}
           </p>
           <h3>{item.data.title}</h3>
           <p>{item.data.description}</p>
@@ -479,7 +477,7 @@ export function ProjectInvitation() {
     [invite, setInvite] = useState('');
   useEffect(() => {
     setInvite(
-      `What have you been building since the meetup? Share your project with Supanauts: ${window.location.origin}/projects/new\n\nFinished projects and work in progress are welcome. Add a demo or repository link, what it does, and something you learned. Teemu reviews submissions before publication; you choose your attribution and permissions.\n\nUse your event-registration email to sign in. New members can apply to join.`,
+      `What have you been building since the meetup? Share your project with Supanauts: ${window.location.origin}/projects/new\n\nFinished projects and work in progress are welcome. Add your project URL; we retrieve its name, description and homepage screenshot. Teemu reviews submissions before publication.\n\nUse your event-registration email to sign in. New members can apply to join.`,
     );
   }, []);
   return (
@@ -487,20 +485,9 @@ export function ProjectInvitation() {
       <p className="eyebrow">CALL FOR COMMUNITY PROJECTS</p>
       <h3>What did you build after the meetup?</h3>
       <p>Bring a weekend experiment, a hackathon prototype or something people already use.</p>
-      <ol>
-        <li>
-          <strong>Show the build.</strong> Add a demo or repository link.
-        </li>
-        <li>
-          <strong>Tell the story.</strong> What does it do? What did you learn?
-        </li>
-        <li>
-          <strong>Find your next collaborator.</strong> Say where you could use a hand.
-        </li>
-      </ol>
+      <p>Add your project URL. We retrieve its name, description and homepage screenshot.</p>
       <p className="fineprint">
-        Teemu reviews every submission. You choose your public name and whether we can share your work
-        elsewhere. Submitting is optional and does not affect rewards.
+        Teemu reviews every submission before it appears here. Submitting is optional and does not affect rewards.
       </p>
       <details>
         <summary>Invite another builder</summary>
