@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ProjectCard } from './project-card';
 import { usePathname } from 'next/navigation';
 import { ThemePicker } from '../components/app/theme';
@@ -26,6 +26,7 @@ export function SiteHeader({
   accountLabel = 'Sign in',
 }: { activePath?: string; accountLabel?: string } = {}) {
   const path = usePathname();
+  const menuTrigger = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState(false),
     [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
@@ -55,11 +56,14 @@ export function SiteHeader({
   }, []);
   useEffect(() => {
     const close = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenu(false);
+      if (e.key === 'Escape' && menu) {
+        setMenu(false);
+        menuTrigger.current?.focus({ preventScroll: true });
+      }
     };
     document.addEventListener('keydown', close);
     return () => document.removeEventListener('keydown', close);
-  }, []);
+  }, [menu]);
   return (
     <>
       <a className="skip" href="#main">
@@ -93,6 +97,7 @@ export function SiteHeader({
             {signedIn ? 'My account' : accountLabel}
           </a>
           <button
+            ref={menuTrigger}
             className="menu-toggle"
             aria-label={menu ? 'Close navigation' : 'Open navigation'}
             aria-controls="public-navigation"
@@ -135,13 +140,16 @@ export function SiteFooter() {
 export function MotionControl() {
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    document.documentElement.dataset.motion = paused ? 'paused' : 'playing';
-    return () => {
-      delete document.documentElement.dataset.motion;
-    };
-  }, [paused]);
+    setPaused(document.documentElement.dataset.motion === 'paused');
+  }, []);
+  function toggleMotion() {
+    const next = !paused;
+    setPaused(next);
+    document.documentElement.dataset.motion = next ? 'paused' : 'playing';
+    try { sessionStorage.setItem('supanauts-motion', next ? 'paused' : 'playing'); } catch {}
+  }
   return (
-    <button className="motion-toggle" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+    <button className="motion-toggle" aria-pressed={paused} onClick={toggleMotion}>
       {paused ? 'Play motion' : 'Pause motion'}
     </button>
   );
@@ -300,13 +308,13 @@ export function ShareKit({
     </section>
   );
 }
-export function EnquiryForm({ kind }: { kind: 'host' | 'report' }) {
+export function EnquiryForm({ kind, pageUrl = '' }: { kind: 'host' | 'report'; pageUrl?: string }) {
   const [message, setMessage] = useState(''),
     [busy, setBusy] = useState(false),
     [done, setDone] = useState(false);
   return (
     <form
-      className="standard-form"
+      className="standard-form enquiry-form"
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
@@ -337,7 +345,7 @@ export function EnquiryForm({ kind }: { kind: 'host' | 'report' }) {
               ? 'City, venue and how you would like to help'
               : 'What happened? Include the relevant page link.'}
           </label>
-          <textarea id={kind + '-message'} name="message" minLength={10} maxLength={3000} rows={5} required />
+          <textarea id={kind + '-message'} name="message" defaultValue={pageUrl ? `Page: ${pageUrl}\n\n` : ''} minLength={10} maxLength={3000} rows={5} required />
           <button className="primary" disabled={busy}>
             {busy ? 'Sending…' : kind === 'host' ? 'Offer to host' : 'Send report'}
           </button>

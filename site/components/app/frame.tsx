@@ -69,6 +69,7 @@ export default function AppFrame({ children }: { children: ReactNode }) {
     [accessDenied, setAccessDenied] = useState('');
   const [drawer, setDrawer] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const navigationTrigger = useRef<HTMLButtonElement>(null);
   const previousAccess = useRef<Access | null>(null);
   const [expired, setExpired] = useState(false);
   async function check() {
@@ -112,7 +113,16 @@ export default function AppFrame({ children }: { children: ReactNode }) {
     setDrawer(false);
   }, [path]);
   useEffect(() => {
-    if (drawer) dialog.current?.showModal();
+    if (!drawer || !dialog.current) return;
+    const element = dialog.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    element.showModal();
+    return () => {
+      element.close();
+      document.body.style.overflow = previousOverflow;
+      navigationTrigger.current?.focus({ preventScroll: true });
+    };
   }, [drawer]);
   const role = path.startsWith('/admin')
     ? 'Admin'
@@ -276,7 +286,10 @@ export default function AppFrame({ children }: { children: ReactNode }) {
             <div className="crumbs">
               <button
                 className="btn icon quiet mobile-only"
+                ref={navigationTrigger}
                 aria-label="Open navigation"
+                aria-expanded={drawer}
+                aria-controls="private-navigation"
                 onClick={() => setDrawer(true)}
               >
                 <PanelLeft size={18} />
@@ -324,7 +337,26 @@ export default function AppFrame({ children }: { children: ReactNode }) {
         </Modal>
       )}
       {drawer && (
-        <dialog ref={dialog} className="drawer" aria-label="Navigation" onCancel={() => setDrawer(false)}>
+        <dialog
+          ref={dialog}
+          id="private-navigation"
+          className="drawer"
+          aria-label="Navigation"
+          onCancel={(event) => { event.preventDefault(); setDrawer(false); }}
+          onClose={() => setDrawer(false)}
+          onKeyDown={(event) => {
+            if (event.key !== 'Tab') return;
+            const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+              'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
+            )).filter((control) => control.tabIndex >= 0 && control.getClientRects().length > 0);
+            const first = controls[0], last = controls.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault(); last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault(); first?.focus();
+            }
+          }}
+        >
           <button
             className="btn icon close-drawer"
             aria-label="Close navigation"

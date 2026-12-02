@@ -2674,3 +2674,46 @@ textarea:focus-visible,
 .private-surface .data-table td {
   overflow-wrap: anywhere;
 }
+
+/* Builder Day keeps its dark board in both appearance modes. */
+.public-surface .bd-board,
+.public-surface .bd-board h1,
+.public-surface .bd-board h2,
+.public-surface .bd-board .bd-city {
+  color: #f1f3eb;
+}
+.private-surface .form-stack {
+  display: grid;
+  gap: 20px;
+  padding: 22px;
+}
+.private-surface .form-stack > p {
+  margin: 0;
+}
+.private-surface .form-stack label,
+.private-surface .project-upload-preview {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.private-surface .project-upload-preview {
+  justify-items: start;
+  gap: 16px;
+}
+.public-surface .enquiry-form > button {
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .public-surface .site-header .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .private-surface .form-stack {
+    padding: 16px;
+  }
+}

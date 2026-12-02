@@ -78,7 +78,7 @@ export default function ProjectEditor() {
         }}/></label>
       <p className="fine-print">Use your own image if the website has no preview, or to replace it. JPEG, PNG or WebP, up to {Math.floor(uploadPolicy.imageMaxBytes / 1000000)} MB.</p>
       {progress !== null && <p role="status">Uploading image: {progress}%</p>}
-      {imageId && <div><img src={'/api/media/' + imageId} alt="Your uploaded project preview" style={{maxWidth:'100%',maxHeight:220}}/>
+      {imageId && <div className="project-upload-preview"><img src={'/api/media/' + imageId} alt="Your uploaded project preview" style={{maxWidth:'100%',maxHeight:220}}/>
         <Button type="button" variant="outline" disabled={busy} onClick={() => {setImageId(null);setDirty(true);setNotice('');}}>Use website image instead</Button></div>}
       <p className="fine-print">By submitting, you allow Supanauts to display your project and its preview image after review. Only upload images you have permission to share.</p>
       <div className="actions"><Button type="submit" disabled={busy}>{busy ? 'Preparing preview…' : 'Submit for review'}</Button></div>
