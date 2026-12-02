@@ -11,9 +11,22 @@ import AppFrame from '../components/app/frame';
 import { themeScript, motionScript } from '../lib/browser-preferences';
 import '@fontsource/inter/600.css';
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.supanauts.com'),
   title: 'Supanauts — An unofficial Supabase community',
   description:
     'Supanauts: an unofficial Supabase community. Meet other builders, share your projects and learn together.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Supanauts',
+    images: [{
+      url: '/share/supanauts.png',
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+      alt: 'Supanauts — Build with Supabase. An unofficial Supabase community.',
+    }],
+  },
+  twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
