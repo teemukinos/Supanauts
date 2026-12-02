@@ -26,3 +26,7 @@ Event photographs, video, guest lists, membership records, live codes and operat
 ## Project homepage screenshots
 
 The three WebP files in `site/public/project-previews/` show Skene, A dope CLI and Jeeve, projects the owner requested for the showcase. Source URLs and capture times are recorded in `site/lib/owner-project-previews.json`. Website content, logos and other marks visible in these screenshots retain their original rights; the Apache-2.0 code license does not relicense that content. These screenshots are distinct from the private event-media bundle.
+
+## Supanauts sharing previews
+
+The PNG files in `site/public/share/` are 1200 × 630 screenshots captured on 2 December 2026 for link previews. `supanauts.png` uses the clean-clone homepage and its original illustration fallback; it contains no event photography. `builderday.png` shows the public Builder Day page at https://www.supanauts.com/builderday. Its dated registration total is a snapshot, not a live count. Refresh these images when the page design or event details change. The original illustrations and existing font notices above also apply to these screenshots.
