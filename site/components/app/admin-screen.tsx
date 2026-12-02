@@ -519,7 +519,7 @@ export default function AdminScreen({ section }: { section: string }) {
                     <Status>{x.status.replaceAll('_', ' ')}</Status>
                   </div>
                   <p>{x.payload.description}</p>
-                  {x.payload.preview_status === 'unavailable' && <p role="status">Homepage preview unavailable. The member can resubmit the URL to retry.</p>}
+                  {x.payload.preview_status === 'unavailable' && <p role="status">No website preview image available. The member can upload an optional project image.</p>}
                   <p>Maker: {x.payload.maker || 'Not provided'}</p>
                   <div className="actions">
                     {[x.payload.demo_url, x.payload.repository_url, x.payload.maker_link]

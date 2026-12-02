@@ -13,8 +13,14 @@ export async function submitProject(client:SupabaseClient, input:Record<string,u
   const {data:user}=await client.auth.getUser();
   if(!user.user)return json({error:'Sign in first.'},401);
   if(!await rateLimit('project-preview:'+user.user.id,5,3600))return json({error:'Submission limit reached. Try again later.'},429);
-  const preview=await projectPreview((input.payload as {website_url?:unknown}|undefined)?.website_url);
-  const media:string[]=[];let uploadedPath:string|null=null;
+  const submitted=input.payload as {website_url?:unknown;image_id?:unknown}|undefined;
+  const imageId=submitted?.image_id?uuid(submitted.image_id):null;
+  if(imageId){
+    const image=await client.rpc('community_media_access',{p_id:imageId});
+    if(image.error||image.data?.mime!=='image/webp')return json({error:'Choose an available image upload.'},400);
+  }
+  const preview=await projectPreview(submitted?.website_url,!imageId);
+  const media:string[]=imageId?[imageId]:[];let uploadedPath:string|null=null;
   if(preview.image){
     const mediaId=randomUUID();
     const registration=await client.rpc('community_register_media',{p_id:mediaId,p_mime:'image/webp',p_bytes:preview.image.length,p_duration:null});
@@ -23,7 +29,8 @@ export async function submitProject(client:SupabaseClient, input:Record<string,u
       if(!uploaded.error){media.push(mediaId);uploadedPath=registration.data;}
     }
   }
-  const payload=projectPayload({...preview,media,homepage_image:media.length?'/api/media/'+media[0]:''});
+  // The save RPC independently checks ownership of every media ID, including uploads.
+  const payload=projectPayload({...preview,media,homepage_image:media.length?'/api/media/'+media[0]:'',preview_source:imageId?'upload':'website'});
   const saved=await client.rpc('community_save_project',{p_id:id,p_payload:payload,p_submit:true});
   if(saved.error){
     // Only a confirmed database rejection permits cleanup; transport failures are ambiguous.
