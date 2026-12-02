@@ -417,7 +417,7 @@ export function ProjectInvitation() {
     [invite, setInvite] = useState('');
   useEffect(() => {
     setInvite(
-      `What have you been building since the meetup? Share your project with Supanauts: ${window.location.origin}/projects/new\n\nFinished projects and work in progress are welcome. Add your project URL; we retrieve its name, description and homepage screenshot. Teemu reviews submissions before publication.\n\nUse your event-registration email to sign in. New members can apply to join.`,
+      `What have you been building since the meetup? Share your project with Supanauts: ${window.location.origin}/projects/new\n\nFinished projects and work in progress are welcome. Add your project URL; we retrieve its name, description and website preview image when available. Teemu reviews submissions before publication.\n\nUse your event-registration email to sign in. New members can apply to join.`,
     );
   }, []);
   return (
@@ -425,7 +425,7 @@ export function ProjectInvitation() {
       <p className="eyebrow">CALL FOR COMMUNITY PROJECTS</p>
       <h3>What did you build after the meetup?</h3>
       <p>Bring a weekend experiment, a hackathon prototype or something people already use.</p>
-      <p>Add your project URL. We retrieve its name, description and homepage screenshot.</p>
+      <p>Add your project URL. We retrieve its name, description and website preview image when available.</p>
       <p className="fineprint">
         Teemu reviews every submission before it appears here. Submitting is optional and does not affect rewards.
       </p>

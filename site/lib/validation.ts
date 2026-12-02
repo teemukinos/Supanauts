@@ -60,7 +60,7 @@ export function projectPayload(p:Record<string,unknown>){
  if(title.length<3||description.length<20||!demo_url)throw Error('Could not retrieve website details.');
  const media=Array.isArray(p.media)?p.media.map(uuid):[];
  const homepage_image=typeof p.homepage_image==='string'&&media.some(id=>p.homepage_image==='/api/media/'+id)?p.homepage_image:'';
- return {title,description,demo_url,poster_url:'',homepage_image,preview_status:homepage_image?'ready':'unavailable',maker:'',maker_link:'',repository_url:'',event:'',technologies:'',learned:'',help:'',display_permission:true,promotion_permission:false,media};
+ return {title,description,demo_url,poster_url:'',homepage_image,preview_status:homepage_image?'ready':'unavailable',preview_source:homepage_image?(p.preview_source==='upload'?'upload':'website'):'',maker:'',maker_link:'',repository_url:'',event:'',technologies:'',learned:'',help:'',display_permission:true,promotion_permission:false,media};
 }
 export function contentPayload(p: Record<string, unknown>) {
   const title = text(p.title, 120),
