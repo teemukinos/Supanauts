@@ -52,9 +52,16 @@ const pages: Record<string, { title: string; paragraphs: string[] }> = {
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }) {
   return { title: (pages[(await params).topic]?.title || 'Help') + ' — Supanauts' };
 }
-export default async function Page({ params }: { params: Promise<{ topic: string }> }) {
+export default async function Page({ params, searchParams }: {
+  params: Promise<{ topic: string }>;
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
   const { topic } = await params;
   const page = pages[topic];
+  const source = (await searchParams).page;
+  const pageUrl = typeof source === 'string' && source.length <= 200 &&
+    /^\/(projects|events|stories)\/[a-z0-9][a-z0-9-]*$/.test(source)
+    ? `https://www.supanauts.com${source}` : '';
   if (!page) notFound();
   return (
     <>
@@ -65,7 +72,7 @@ export default async function Page({ params }: { params: Promise<{ topic: string
           <p key={p}>{p}</p>
         ))}
         {topic === 'report' ? (
-          <EnquiryForm kind="report" />
+          <EnquiryForm kind="report" pageUrl={pageUrl} />
         ) : (
           <a href="/help/report">Contact the organizer or report a concern ↗</a>
         )}

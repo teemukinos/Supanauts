@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Sun } from 'lucide-react';
-export const themeScript = `try{var t=localStorage.getItem('supanauts-theme')||'system';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;}catch{document.documentElement.dataset.theme='dark';}`;
 export function ThemePicker() {
   const [theme, setTheme] = useState('system');
   useEffect(() => {

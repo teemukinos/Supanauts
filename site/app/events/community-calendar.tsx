@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   CalendarDays,
@@ -259,6 +259,7 @@ export default function CommunityCalendar({
   const [day, setDay] = useState('');
   const [limit, setLimit] = useState(30);
   const [message, setMessage] = useState('');
+  const subscribeTrigger = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
   const [calendarUrl, setCalendarUrl] = useState('');
   useEffect(() => {
@@ -430,7 +431,7 @@ export default function CommunityCalendar({
             </button>
           ))}
         </div>
-        <button className="calendar-subscribe" disabled={!calendarUrl} onClick={copySubscription}>
+        <button ref={subscribeTrigger} className="calendar-subscribe" disabled={!calendarUrl} onClick={copySubscription}>
           {copied ? <Check size={17} aria-hidden="true" /> : <CalendarPlus size={17} aria-hidden="true" />}
           Subscribe to calendar
         </button>
@@ -466,7 +467,7 @@ export default function CommunityCalendar({
           <button
             className="calendar-icon-button"
             aria-label="Dismiss subscription instructions"
-            onClick={() => setMessage('')}
+            onClick={() => { setMessage(''); subscribeTrigger.current?.focus({ preventScroll: true }); }}
           >
             <X size={18} />
           </button>
