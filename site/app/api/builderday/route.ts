@@ -10,8 +10,13 @@ async function readCount(city: typeof cities[number]): Promise<CityCount> {
     const match = html.match(/<script\s+id="__NEXT_DATA__"\s+type="application\/json">([\s\S]*?)<\/script>/);
     if (!match) throw new Error('Public event data unavailable');
     const data = JSON.parse(match[1])?.props?.pageProps?.initialData?.data;
-    const count = data?.guest_count;
-    if (data?.event?.name !== `Supabase Builder Day: ${city.city}` || data?.event?.show_guest_list !== true || !Number.isSafeInteger(count) || count < 0) throw new Error('Public count unavailable');
+    const event = data?.event;
+    // Organizers can rename an event while its registration URL stays the same.
+    if (event?.url !== new URL(city.url).pathname.slice(1) || event.visibility !== 'public' || event.show_guest_list !== true) {
+      throw new Error('Public event unavailable');
+    }
+    const count = data.guest_count;
+    if (!Number.isSafeInteger(count) || count < 0) throw new Error('Public count unavailable');
     return {...city, count};
   } catch {
     return {...city, count: null};
